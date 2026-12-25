@@ -165,7 +165,7 @@ void setup()
   /* frequency: 1-40Mhz and resolution of 1-16 bits
   resolution used: 2^12 = 4096 
   base: https://portal.vidadesilicio.com.br/controle-de-potencia-via-pwm-esp32/
-  e: https://portal.vidadesilicio.com.br/ponte-h-l298n-controle-velocidade-motor/
+  and: https://portal.vidadesilicio.com.br/ponte-h-l298n-controle-velocidade-motor/
   */
  //frequency discovered empirically
   ledcSetup(0, 500, 8); //receives: (channel, frequency, resolution)
@@ -183,7 +183,7 @@ void loop()
      rpmlast = rpm;
 
     encoder1.newRPM = 30;
-    //Serial.println("Novo RPM:");
+    //Serial.println("New RPM:");
     //Serial.print(encoder1.newRPM);
     
     float  test = PI_Control(encoder1.newRPM,rpm);

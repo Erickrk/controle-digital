@@ -78,7 +78,7 @@ float kp = 0.5, ki= 0.01;
   
    /*Compute all the working error variables*/  
    error = newRPM - oldRPM;  
-   //Serial.println("erro:");
+   //Serial.println("error:");
    //Serial.print(error);
   // Serial.println();
    errSum += (error * timeChange);  
@@ -97,18 +97,18 @@ float kp = 0.5, ki= 0.01;
 /*void configModeCallback (WiFiManager *myWiFiManager) 
 {  
 //  Serial.println("Entered config mode");
-  Serial.println("Entrou no modo de configuração");
-  Serial.println(WiFi.softAPIP()); //imprime o IP do AP
-  Serial.println(myWiFiManager->getConfigPortalSSID()); //imprime o SSID criado da rede
+  Serial.println("Entered config mode");
+  Serial.println(WiFi.softAPIP()); //prints the AP IP
+  Serial.println(myWiFiManager->getConfigPortalSSID()); //prints the SSID of the network created
 }
 
 //callback notifying us of the need to save config
-//callback que indica que salvamos uma nova rede para se conectar (modo estação)
+//callback indicating that we saved a new network to connect to (station mode)
 void saveConfigCallback ()
 {
 //  Serial.println("Should save config");
-  Serial.println("Configuração salva");
-  Serial.println(WiFi.softAPIP()); //imprime o IP do AP
+  Serial.println("Config saved");
+  Serial.println(WiFi.softAPIP()); //prints the AP IP
 }
 */
 
@@ -176,7 +176,7 @@ void callback(char* topic, unsigned char* payload, unsigned int length)
     encoder1.newRPM = doc["New_RPM"];
     cb_flag = true;
     //RPM2PWM(dir, encoder1.newRPM);
-    /*Serial.print("Novo RPM:");
+    /*Serial.print("New RPM:");
     Serial.print(value);
     Serial.println();*/
     }
@@ -241,7 +241,7 @@ void setup() {
   /* frequency: 1-40Mhz and resolution of 1-16 bits
   resolution used: 2^12 = 4096 
   base: https://portal.vidadesilicio.com.br/controle-de-potencia-via-pwm-esp32/
-  e: https://portal.vidadesilicio.com.br/ponte-h-l298n-controle-velocidade-motor/
+  and: https://portal.vidadesilicio.com.br/ponte-h-l298n-controle-velocidade-motor/
   */
  //frequency discovered empirically
   ledcSetup(0, 500, 8); //receives: (channel, frequency, resolution)
@@ -287,7 +287,7 @@ void loop()
      if(rpm > 120 || rpm < 0)
      rpm = rpmlast;
      rpmlast = rpm;
-    //Serial.println("Novo RPM:");
+    //Serial.println("New RPM:");
     //Serial.print(encoder1.newRPM);
     float  teste = PI_Control(encoder1.newRPM,rpm);
     RPM2PWM(dir,teste);
